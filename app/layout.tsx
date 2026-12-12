@@ -4,6 +4,7 @@ import JsonLd from "@/components/JsonLd";
 import { SITE, SITE_URL } from "@/content/site";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
+import CookieConsent from "@/components/CookieConsent";
 
 const inter = Inter({
   subsets: ["latin", "latin-ext"],
@@ -69,6 +70,7 @@ export default function RootLayout({
       <body>
         {children}
         <Analytics />
+        <CookieConsent />
       </body>
     </html>
   );

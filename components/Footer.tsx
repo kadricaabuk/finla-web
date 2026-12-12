@@ -1,4 +1,5 @@
 import Reveal from "./Reveal";
+import { CookieSettingsButton } from "./CookieConsent";
 import { CONTACT_EMAIL, EARLY_ACCESS_FORM_URL } from "../content/site";
 
 export default function Footer() {
@@ -84,6 +85,7 @@ export default function Footer() {
                   <li><a href="#teknoloji" className="transition-colors hover:text-white">Teknoloji</a></li>
                   <li><a href="#kimler-icin" className="transition-colors hover:text-white">Kimler için</a></li>
                   <li><a href={`mailto:${CONTACT_EMAIL}`} className="transition-colors hover:text-white">İletişim</a></li>
+                  <li><CookieSettingsButton className="transition-colors hover:text-white" /></li>
                 </ul>
               </div>
             </div>
