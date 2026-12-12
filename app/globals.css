@@ -20,13 +20,89 @@ html {
 }
 
 body {
-  @apply bg-white font-sans text-ink antialiased;
+  @apply bg-cream font-sans text-ink antialiased;
   font-feature-settings: "cv11", "ss01";
 }
 
 ::selection {
   background: #0a0a0a;
-  color: #fff;
+  color: #f2eee5;
+}
+
+/* ───────────── "Kâğıt" redesign primitives ───────────── */
+
+/* Serif display: Instrument Serif, tight and large. <em> inside stays italic
+   and is the one place the headline "speaks". */
+.serif {
+  @apply font-serif font-normal;
+  letter-spacing: -0.025em;
+  line-height: 0.96;
+  text-wrap: balance;
+}
+.serif em {
+  font-style: italic;
+  letter-spacing: -0.035em;
+}
+
+/* Section folio: "§ 02 — Nasıl çalışır". Mono, small caps-ish. */
+.folio {
+  @apply flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-stone;
+}
+.folio::after {
+  content: "";
+  @apply h-px flex-1 bg-rule;
+}
+.folio-dark {
+  @apply flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-white/45;
+}
+.folio-dark::after {
+  content: "";
+  @apply h-px flex-1 bg-white/15;
+}
+
+/* Paper grain: a very faint fractal noise over cream surfaces. */
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.3  0 0 0 0 0.22  0 0 0 0.09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Torn/perforated receipt edge: a zigzag strip rendered below a white slip. */
+.zigzag-b {
+  height: 10px;
+  background:
+    linear-gradient(135deg, #fff 5px, transparent 0) 0 0 / 10px 10px repeat-x,
+    linear-gradient(225deg, #fff 5px, transparent 0) 0 0 / 10px 10px repeat-x;
+}
+.receipt-shadow {
+  filter: drop-shadow(0 1px 0 rgba(10, 10, 10, 0.06)) drop-shadow(0 28px 40px rgba(60, 48, 24, 0.16));
+}
+
+/* dotted leader between a receipt label and its value */
+.leader {
+  @apply mx-2 min-w-4 flex-1 translate-y-[-3px] border-b border-dotted border-ink/25;
+}
+
+/* hand-drawn style underline for parsed tokens */
+.token {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1.5px;
+  transition: background-size 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  padding-bottom: 1px;
+}
+.token.is-on {
+  background-size: 100% 1.5px;
 }
 
 .wrap {
@@ -135,7 +211,7 @@ details summary::-webkit-details-marker {
 a:focus-visible,
 button:focus-visible,
 summary:focus-visible {
-  outline: 2px solid #0a0a0a;
+  outline: 2px solid currentColor;
   outline-offset: 3px;
   border-radius: 6px;
 }

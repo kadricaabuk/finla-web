@@ -7,7 +7,7 @@ import { EARLY_ACCESS_FORM_URL } from "../content/site";
 const LINKS = [
   { href: "#ozellikler", label: "Özellikler" },
   { href: "#nasil-calisir", label: "Nasıl çalışır" },
-  { href: "#teknoloji", label: "Teknoloji" },
+  { href: "#uygulama", label: "Uygulama" },
   { href: "#guvenlik", label: "Güvenlik" },
   { href: "#sss", label: "SSS" },
 ];
@@ -34,20 +34,23 @@ export default function Nav() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled || open
-          ? "border-b border-line bg-white/85 backdrop-blur-xl"
+          ? "border-b border-rule bg-cream/85 backdrop-blur-xl"
           : "border-b border-transparent bg-transparent"
       }`}
     >
       <div className="wrap flex h-16 items-center justify-between md:h-[72px]">
         <Link
           href="/"
-          className="text-[26px] font-extrabold tracking-[-0.04em]"
+          className="flex items-baseline gap-2.5"
           onClick={() => setOpen(false)}
         >
-          finla
+          <span className="text-[26px] font-extrabold tracking-[-0.04em]">finla</span>
+          <span className="hidden font-serif text-[15px] italic text-stone sm:inline">
+            e-fatura asistanı
+          </span>
         </Link>
 
-        <nav className="hidden items-center gap-7 text-sm font-medium text-muted lg:flex">
+        <nav className="hidden items-center gap-7 text-sm font-medium text-stone lg:flex">
           {LINKS.map((l) => (
             <a key={l.href} href={l.href} className="transition-colors hover:text-ink">
               {l.label}
@@ -60,7 +63,7 @@ export default function Nav() {
             href={EARLY_ACCESS_FORM_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white transition-transform hover:scale-[1.03] active:scale-[0.98] sm:inline-block"
+            className="hidden rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-cream transition-transform hover:scale-[1.03] active:scale-[0.98] sm:inline-block"
           >
             Erken erişime katıl
           </a>
@@ -69,7 +72,7 @@ export default function Nav() {
             aria-label={open ? "Menüyü kapat" : "Menüyü aç"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white lg:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-rule bg-cream lg:hidden"
           >
             <span className="relative block h-3 w-4">
               <span
@@ -89,8 +92,8 @@ export default function Nav() {
 
       {/* mobile menu */}
       <div
-        className={`overflow-hidden bg-white/95 backdrop-blur-xl transition-[max-height,opacity] duration-300 lg:hidden ${
-          open ? "max-h-[420px] border-t border-line opacity-100" : "max-h-0 opacity-0"
+        className={`overflow-hidden bg-cream/95 backdrop-blur-xl transition-[max-height,opacity] duration-300 lg:hidden ${
+          open ? "max-h-[420px] border-t border-rule opacity-100" : "max-h-0 opacity-0"
         }`}
       >
         <nav className="wrap flex flex-col gap-1 py-4">
@@ -99,7 +102,7 @@ export default function Nav() {
               key={l.href}
               href={l.href}
               onClick={() => setOpen(false)}
-              className="rounded-xl px-3 py-3 text-lg font-semibold tracking-tight transition-colors hover:bg-surface"
+              className="rounded-xl px-3 py-3 text-lg font-semibold tracking-tight transition-colors hover:bg-cream-deep"
             >
               {l.label}
             </a>
@@ -109,7 +112,7 @@ export default function Nav() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setOpen(false)}
-            className="mt-2 rounded-full bg-ink px-5 py-3.5 text-center text-sm font-semibold text-white"
+            className="mt-2 rounded-full bg-ink px-5 py-3.5 text-center text-sm font-semibold text-cream"
           >
             Erken erişime katıl
           </a>

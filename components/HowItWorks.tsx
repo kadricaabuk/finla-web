@@ -1,57 +1,68 @@
 import Reveal from "./Reveal";
-import EyebrowType from "./EyebrowType";
 
 const STEPS = [
   {
-    n: "01",
+    n: "1",
+    who: "sen",
     title: "Derdini yaz",
     desc: "“Yılmaz İnşaat'a 10.000 TL + KDV fatura kes”: günlük konuştuğun Türkçeyle, tek cümle.",
   },
   {
-    n: "02",
-    title: "finla anlar ve hazırlar",
-    desc: "Yapay zekâ alıcıyı, tutarı ve vergileri çıkarır; KDV, tevkifat ve istisna kodlarını otomatik uygular, onayına sunar.",
+    n: "2",
+    who: "finla",
+    title: "Anlar ve hazırlar",
+    desc: "Alıcıyı, tutarı ve vergileri çıkarır; KDV, tevkifat ve istisna kodlarını otomatik uygular, onayına sunar.",
   },
   {
-    n: "03",
-    title: "GİB'e iletilir",
+    n: "3",
+    who: "finla",
+    title: "GİB'e iletir",
     desc: "Onayladığın fatura, GİB onaylı entegratör üzerinden saniyeler içinde resmîleşir. Durumu sohbetten takip edersin.",
   },
 ];
 
 export default function HowItWorks() {
   return (
-    <section className="bg-white py-20 md:py-28" id="nasil-calisir">
+    <section className="bg-cream-deep/60 py-20 md:py-32" id="nasil-calisir">
       <div className="wrap">
+        <p className="folio">§ 02 · Nasıl çalışır</p>
+
         <Reveal>
-          <EyebrowType className="mb-4">→ akisi_goster</EyebrowType>
-          <h2 className="h2-display max-w-xl text-4xl sm:text-5xl">
-            Üç adım. İkisini finla yapıyor.
+          <h2 className="serif mt-12 max-w-3xl text-[46px] sm:text-[64px] lg:text-[72px]">
+            Üç adım. <em>İkisini</em> finla yapıyor.
           </h2>
         </Reveal>
 
-        <div className="mt-14 grid gap-10 md:mt-16 md:grid-cols-3 md:gap-8">
+        <ol className="mt-16 grid border-t border-ink md:grid-cols-3">
           {STEPS.map((s, i) => (
-            <Reveal key={s.n} delay={i * 120} className="relative">
-              {/* connector (desktop) */}
-              {i < STEPS.length - 1 && (
+            <Reveal
+              as="li"
+              key={s.n}
+              delay={i * 120}
+              className="border-b border-rule py-8 md:border-b-0 md:border-r md:px-8 md:py-10 md:first:pl-0 md:last:border-r-0 md:last:pr-0"
+            >
+              <div className="flex items-start justify-between">
+                <span className="font-serif text-[96px] italic leading-[0.8] tracking-[-0.04em] md:text-[120px]">
+                  {s.n}
+                </span>
                 <span
-                  aria-hidden
-                  className="absolute -right-4 top-7 hidden h-px w-8 bg-line md:block"
-                />
-              )}
-              <span className="font-mono text-sm font-semibold text-faint">{s.n}</span>
-              <span aria-hidden className="mt-3 block h-px w-full bg-line" />
-              <h3 className="mt-6 text-xl font-bold tracking-tight">{s.title}</h3>
-              <p className="mt-2.5 leading-relaxed text-muted">{s.desc}</p>
+                  className={`rounded-full px-2.5 py-1 font-mono text-[10.5px] ${
+                    s.who === "sen" ? "border border-ink/20 text-ink" : "bg-ink text-cream"
+                  }`}
+                >
+                  {s.who}
+                </span>
+              </div>
+              <h3 className="mt-8 text-xl font-bold tracking-tight">{s.title}</h3>
+              <p className="mt-2.5 max-w-sm leading-relaxed text-stone">{s.desc}</p>
             </Reveal>
           ))}
-        </div>
+        </ol>
 
         <Reveal delay={200}>
-          <p className="mt-14 flex flex-wrap items-center gap-3 text-[15px] text-muted md:mt-16">
-            <span className="rounded-full bg-signal-soft px-3 py-1 text-[13px] font-semibold text-signal-dark">
-              ~30 saniye
+          <p className="mt-12 flex flex-wrap items-center gap-3 text-[15px] text-stone">
+            <span className="rounded-full bg-signal-soft px-3 py-1 font-mono text-[12px] font-semibold text-signal-dark">
+              ~30 sn
             </span>
             Bir cümleden resmî faturaya ortalama süre (telefonunu cebinden çıkarıp koyman dahil).
           </p>

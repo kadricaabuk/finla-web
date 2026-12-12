@@ -1,54 +1,34 @@
-const ROW_A = [
+const COMMANDS = [
   "Yılmaz İnşaat'a 10.000 TL + KDV fatura kes",
   "Bu ay kestiğim faturaları göster",
   "Gelen son faturayı kabul et",
   "Geçen ayın faturalarını Excel'e dök",
   "500 dolarlık danışmanlık faturası kes",
   "Ödenmemiş faturaları listele",
-];
-
-const ROW_B = [
-  "Tevkifatlı fatura kes, kod 9/10",
   "Mart'tan bu yana toplam ciro ne kadar?",
-  "Acme Ltd'ye kestiğim son faturayı göster",
-  "Bugün gelen faturaları özetle",
   "KDV istisnalı ihracat faturası oluştur",
-  "Bu faturanın önizlemesini aç",
 ];
 
-function Row({ items, reverse = false }: { items: string[]; reverse?: boolean }) {
-  const doubled = [...items, ...items];
-  return (
-    <div className="mask-fade-x flex overflow-hidden">
-      <div
-        className={`flex w-max shrink-0 gap-3 pr-3 ${
-          reverse ? "animate-marquee-rev" : "animate-marquee"
-        }`}
-      >
-        {doubled.map((cmd, i) => (
-          <span
-            key={`${cmd}-${i}`}
-            aria-hidden={i >= items.length}
-            className="flex shrink-0 items-center gap-2.5 rounded-full border border-line bg-white px-5 py-3 text-sm font-medium text-ink/80"
-          >
-            <span aria-hidden className="font-mono text-faint">
-              ›
-            </span>
-            {cmd}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/** Two counter-scrolling rows of real finla commands. */
+/** One slow ink band of real finla commands, set like pull quotes. */
 export default function Marquee() {
+  const doubled = [...COMMANDS, ...COMMANDS];
   return (
-    <section aria-label="Örnek finla komutları" className="border-y border-line bg-surface/60 py-10">
-      <div className="space-y-3">
-        <Row items={ROW_A} />
-        <Row items={ROW_B} reverse />
+    <section aria-label="Örnek finla komutları" className="overflow-hidden bg-ink py-7 text-cream md:py-9">
+      <div className="mask-fade-x flex overflow-hidden">
+        <div className="flex w-max shrink-0 animate-marquee items-center">
+          {doubled.map((cmd, i) => (
+            <span
+              key={`${cmd}-${i}`}
+              aria-hidden={i >= COMMANDS.length}
+              className="flex shrink-0 items-center whitespace-nowrap font-serif text-[26px] italic tracking-[-0.01em] md:text-[34px]"
+            >
+              “{cmd}”
+              <span aria-hidden className="mx-8 font-sans text-[14px] not-italic text-cream/30 md:mx-12">
+                ✳
+              </span>
+            </span>
+          ))}
+        </div>
       </div>
     </section>
   );

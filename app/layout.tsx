@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk, IBM_Plex_Mono } from "next/font/google";
+import { Inter, Space_Grotesk, IBM_Plex_Mono, Instrument_Serif } from "next/font/google";
 import JsonLd from "@/components/JsonLd";
 import { SITE, SITE_URL } from "@/content/site";
 import "./globals.css";
@@ -24,6 +24,14 @@ const plexMono = IBM_Plex_Mono({
   weight: ["400", "500"],
   display: "swap",
   variable: "--font-plex-mono",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin", "latin-ext"],
+  weight: "400",
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-serif",
 });
 
 export const metadata: Metadata = {
@@ -57,7 +65,7 @@ export default function RootLayout({
   return (
     <html
       lang="tr"
-      className={`${inter.variable} ${spaceGrotesk.variable} ${plexMono.variable}`}
+      className={`${inter.variable} ${spaceGrotesk.variable} ${plexMono.variable} ${instrumentSerif.variable}`}
     >
       <head>
         <link rel="author" href="/llms.txt" type="text/plain" />

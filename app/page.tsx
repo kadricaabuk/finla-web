@@ -1,10 +1,12 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import Marquee from "@/components/Marquee";
+import FormFill from "@/components/FormFill";
 import HowItWorks from "@/components/HowItWorks";
 import Features from "@/components/Features";
-import Showcase from "@/components/Showcase";
+import TryIt from "@/components/TryIt";
 import Tech from "@/components/Tech";
+import Showcase from "@/components/Showcase";
 import Security from "@/components/Security";
 import Audience from "@/components/Audience";
 import Faq from "@/components/Faq";
@@ -16,10 +18,12 @@ export default function Home() {
       <Nav />
       <Hero />
       <Marquee />
+      <FormFill />
       <HowItWorks />
       <Features />
-      <Showcase />
+      <TryIt />
       <Tech />
+      <Showcase />
       <Security />
       <Audience />
       <Faq />

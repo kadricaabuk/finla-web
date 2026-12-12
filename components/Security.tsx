@@ -1,6 +1,5 @@
 import FaceLockDemo from "./FaceLockDemo";
 import Reveal from "./Reveal";
-import EyebrowType from "./EyebrowType";
 
 const ITEMS = [
   {
@@ -31,49 +30,41 @@ const ITEMS = [
 
 export default function Security() {
   return (
-    <section className="bg-paper py-20 md:py-28" id="guvenlik">
-      <div className="wrap grid items-center gap-14 lg:grid-cols-[0.9fr_1.1fr]">
-        <Reveal className="order-2 mx-auto w-[280px] shrink-0 lg:order-1">
-          <FaceLockDemo />
-        </Reveal>
+    <section className="bg-cream-deep/60 py-20 md:py-32" id="guvenlik">
+      <div className="wrap">
+        <p className="folio">§ 07 · Güvenlik</p>
 
-        <div className="order-1 lg:order-2">
-          <Reveal>
-            <EyebrowType className="mb-4">✓ guvenlik_dogrulandi</EyebrowType>
-            <h2 className="h2-display max-w-lg text-4xl sm:text-5xl">
-              Fintech disipliniyle inşa edildi.
-            </h2>
-            <p className="mt-4 max-w-lg text-lg text-muted">
-              Faturaların ticari sırrındır. finla, ilk satırından itibaren buna göre
-              yazıldı.
-            </p>
-          </Reveal>
+        <div className="mt-12 grid gap-16 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-24">
+          <div>
+            <Reveal>
+              <h2 className="serif max-w-2xl text-[46px] sm:text-[64px] lg:text-[72px]">
+                Fintech <em>disipliniyle</em> inşa edildi.
+              </h2>
+              <p className="mt-7 max-w-lg text-lg leading-relaxed text-stone">
+                Faturaların ticari sırrındır. finla, ilk satırından itibaren buna göre yazıldı.
+              </p>
+            </Reveal>
 
-          <div className="mt-10 grid gap-x-8 gap-y-7 sm:grid-cols-2">
-            {ITEMS.map((it, i) => (
-              <Reveal key={it.title} delay={i * 70}>
-                <div className="flex gap-3.5">
-                  <span
-                    aria-hidden
-                    className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-white"
-                  >
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
-                      <path
-                        d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
+            <dl className="mt-14 border-t border-ink">
+              {ITEMS.map((it, i) => (
+                <Reveal
+                  key={it.title}
+                  delay={i * 60}
+                  className="grid gap-2 border-b border-rule py-5 sm:grid-cols-[3rem_minmax(0,14rem)_minmax(0,1fr)] sm:gap-6"
+                >
+                  <span className="hidden font-mono text-[11px] text-stone sm:block sm:pt-1">
+                    {String(i + 1).padStart(2, "0")}
                   </span>
-                  <div>
-                    <h3 className="font-bold tracking-tight">{it.title}</h3>
-                    <p className="mt-1 text-[14.5px] leading-relaxed text-muted">{it.desc}</p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
+                  <dt className="font-semibold tracking-tight">{it.title}</dt>
+                  <dd className="text-[15px] leading-relaxed text-stone">{it.desc}</dd>
+                </Reveal>
+              ))}
+            </dl>
           </div>
+
+          <Reveal delay={150} className="mx-auto w-[280px] lg:sticky lg:top-28 lg:self-start">
+            <FaceLockDemo />
+          </Reveal>
         </div>
       </div>
     </section>
