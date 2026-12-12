@@ -12,5 +12,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 1,
     },
+    {
+      url: `${SITE_URL}/fatura-kontrol`,
+      lastModified: new Date("2026-12-12"),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
   ];
 }
