@@ -6,6 +6,7 @@ import Features from "@/components/Features";
 import Showcase from "@/components/Showcase";
 import Tech from "@/components/Tech";
 import Security from "@/components/Security";
+import FaturaKontrol from "@/components/FaturaKontrol";
 import Audience from "@/components/Audience";
 import Faq from "@/components/Faq";
 import Footer from "@/components/Footer";
@@ -21,6 +22,7 @@ export default function Home() {
       <Showcase />
       <Tech />
       <Security />
+      <FaturaKontrol />
       <Audience />
       <Faq />
       <Footer />
