@@ -1,5 +1,6 @@
 import Reveal from "./Reveal";
 import { CookieSettingsButton } from "./CookieConsent";
+import { FATURA_KONTROL_PATH } from "./FaturaKontrol";
 import { CONTACT_EMAIL, EARLY_ACCESS_FORM_URL } from "../content/site";
 
 export default function Footer() {
@@ -77,6 +78,7 @@ export default function Footer() {
                   <li><a href="#nasil-calisir" className="transition-colors hover:text-white">Nasıl çalışır</a></li>
                   <li><a href="#guvenlik" className="transition-colors hover:text-white">Güvenlik</a></li>
                   <li><a href="#sss" className="transition-colors hover:text-white">SSS</a></li>
+                  <li><a href={FATURA_KONTROL_PATH} className="transition-colors hover:text-white">Fatura kontrol</a></li>
                 </ul>
               </div>
               <div>
