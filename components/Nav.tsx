@@ -56,6 +56,13 @@ export default function Nav() {
         </nav>
 
         <div className="flex items-center gap-3">
+          {/* plain <a>: /fatura-kontrol is a separate Next zone, needs a full page load */}
+          <a
+            href="/fatura-kontrol"
+            className="hidden rounded-full border border-line bg-white px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-surface md:inline-block"
+          >
+            Ücretsiz fatura kontrol
+          </a>
           <a
             href={EARLY_ACCESS_FORM_URL}
             target="_blank"
@@ -105,11 +112,18 @@ export default function Nav() {
             </a>
           ))}
           <a
+            href="/fatura-kontrol"
+            onClick={() => setOpen(false)}
+            className="mt-2 rounded-full border border-line bg-white px-5 py-3.5 text-center text-sm font-semibold text-ink"
+          >
+            Ücretsiz fatura kontrol
+          </a>
+          <a
             href={EARLY_ACCESS_FORM_URL}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setOpen(false)}
-            className="mt-2 rounded-full bg-ink px-5 py-3.5 text-center text-sm font-semibold text-white"
+            className="rounded-full bg-ink px-5 py-3.5 text-center text-sm font-semibold text-white"
           >
             Erken erişime katıl
           </a>
