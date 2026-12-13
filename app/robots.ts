@@ -21,7 +21,7 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: "CCBot", allow: "/" },
       { userAgent: "meta-externalagent", allow: "/" },
     ],
-    sitemap: "https://www.heyfinla.com/sitemap.xml",
+    sitemap: ["https://www.heyfinla.com/sitemap.xml", "https://www.heyfinla.com/fatura-kontrol/sitemap.xml"],
     host: "https://www.heyfinla.com",
   };
 }

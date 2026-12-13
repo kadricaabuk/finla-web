@@ -67,7 +67,8 @@ export default function RootLayout({
         </noscript>
         <JsonLd />
       </head>
-      <body>
+      {/* browser extensions (e.g. ColorZilla) add attributes to <body> before hydration */}
+      <body suppressHydrationWarning>
         {children}
         <Analytics />
         <CookieConsent />

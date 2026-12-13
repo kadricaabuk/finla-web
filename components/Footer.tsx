@@ -79,6 +79,7 @@ export default function Footer() {
                   <li><a href="#guvenlik" className="transition-colors hover:text-white">Güvenlik</a></li>
                   <li><a href="#sss" className="transition-colors hover:text-white">SSS</a></li>
                   <li><a href={FATURA_KONTROL_PATH} className="transition-colors hover:text-white">Fatura kontrol</a></li>
+                  <li><a href={`${FATURA_KONTROL_PATH}/kod`} className="transition-colors hover:text-white">Vergi kodları</a></li>
                 </ul>
               </div>
               <div>
@@ -93,6 +94,7 @@ export default function Footer() {
             </div>
           </div>
 
+          {/* Same layout and links as the fatura-kontrol footer (fatura-validator components/Footer.tsx): keep the two in sync. */}
           <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-line-dark pt-6 text-[13px] text-white/50 md:flex-row md:items-center">
             <span>© 2026 finla. Tüm hakları saklıdır.</span>
             <span>Bodrum&apos;da yazıldı. Kahveyle, tek cümleyle.</span>

@@ -6,7 +6,7 @@ const TRUST = ["GİB uyumlu e-Fatura & e-Arşiv", "GİB onaylı entegratör alty
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-paper pt-16 md:pt-[72px]">
+    <section className="relative overflow-hidden bg-paper pt-[100px] md:pt-[108px]">
       {/* backdrop: dotted grid + soft glow */}
       <div aria-hidden className="bg-grid mask-fade-y absolute inset-0" />
       <div

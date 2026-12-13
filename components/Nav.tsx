@@ -3,6 +3,15 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { EARLY_ACCESS_FORM_URL } from "../content/site";
+import { FATURA_KONTROL_PATH } from "./FaturaKontrol";
+
+function FreeBadge() {
+  return (
+    <span className="ml-1.5 rounded-full bg-signal-soft px-1.5 py-0.5 align-middle text-[10px] font-semibold text-signal-dark">
+      ücretsiz
+    </span>
+  );
+}
 
 const LINKS = [
   { href: "#ozellikler", label: "Özellikler" },
@@ -38,6 +47,14 @@ export default function Nav() {
           : "border-b border-transparent bg-transparent"
       }`}
     >
+      <a
+        href={FATURA_KONTROL_PATH}
+        className="flex h-9 items-center justify-center gap-2 bg-ink px-4 text-[13px] font-medium text-white/85 transition-colors hover:text-white"
+      >
+        <span className="rounded-full bg-signal-bright/15 px-2 py-0.5 text-[11px] font-semibold text-signal-bright">Yeni</span>
+        <span className="truncate">Faturanı ücretsiz kontrol et</span>
+        <span aria-hidden>→</span>
+      </a>
       <div className="wrap flex h-16 items-center justify-between md:h-[72px]">
         <Link
           href="/"
@@ -53,6 +70,11 @@ export default function Nav() {
               {l.label}
             </a>
           ))}
+          {/* plain <a>: /fatura-kontrol is a separate Next zone, needs a full page load */}
+          <a href={FATURA_KONTROL_PATH} className="transition-colors hover:text-ink">
+            Fatura kontrol
+            <FreeBadge />
+          </a>
         </nav>
 
         <div className="flex items-center gap-3">
@@ -104,6 +126,14 @@ export default function Nav() {
               {l.label}
             </a>
           ))}
+          <a
+            href={FATURA_KONTROL_PATH}
+            onClick={() => setOpen(false)}
+            className="rounded-xl px-3 py-3 text-lg font-semibold tracking-tight transition-colors hover:bg-surface"
+          >
+            Fatura kontrol
+            <FreeBadge />
+          </a>
           <a
             href={EARLY_ACCESS_FORM_URL}
             target="_blank"
